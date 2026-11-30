@@ -66,7 +66,7 @@ export default function Projects() {
                   colorScheme="green"
                   w="100%"
                 >
-                  Watch Me
+                  צפו בי
                 </Button>
               </CardFooter>
             </Card>
