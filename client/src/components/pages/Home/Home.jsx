@@ -1,76 +1,3 @@
-// import {
-//   Button,
-//   Flex,
-//   Heading,
-//   Image,
-//   Stack,
-//   Text,
-//   useBreakpointValue,
-// } from '@chakra-ui/react';
-
-// export default function Home() {
-//   return (
-//     <Stack minH={'100vh'} direction={{ base: 'column', md: 'row' }}>
-//       <Flex p={8} flex={1} align={'center'} justify={'center'}>
-//         <Stack spacing={6} w={'full'} maxW={'lg'}>
-//           <Heading fontSize={{ base: '3xl', md: '4xl', lg: '5xl' }}>
-//             <Text
-//               as={'span'}
-//               position={'relative'}
-//               _after={{
-//                 content: "''",
-//                 width: 'full',
-//                 height: useBreakpointValue({ base: '20%', md: '30%' }),
-//                 position: 'absolute',
-//                 bottom: 1,
-//                 left: 0,
-//                 bg: 'orange.300',
-//                 zIndex: -1,
-//               }}>
-//               Hi I'm Netanel Yaso,
-//             </Text>
-//             <br />{' '}
-//             <Text color={'orange.300'} as={'span'}>
-//               Full Stack Developer
-//             </Text>{' '}
-//           </Heading>
-//           <Text fontSize={{ base: 'md', lg: 'lg' }} color={'gray.500'}>
-//             Fresh and clean full-stack developer. Highly motivated and extremely ethical.
-//             I am seeking a full-time position where I can contribute to the organization's goals, eager to learn, develop, and accomplish great things.
-//           </Text>
-//           <Stack direction={{ base: 'column', md: 'row' }} spacing={4}>
-//             <Button
-//               rounded={'full'}
-//               bg={'orange.400'}
-//               color={'white'}
-//               _hover={{
-//                 bg: 'orange.300',
-//               }}>
-//               Create Project
-//             </Button>
-//             <Button rounded={'full'}>How It Works</Button>
-//           </Stack>
-//         </Stack>
-//       </Flex>
-//       <Flex flex={1} justifyContent="center" alignItems="center">
-//         <Image
-//           alt={'Login Image'}
-//           fit={'cover'}
-//           objectFit={'cover'}
-//           w={'60%'}
-//           h={'60%'}
-//           src={
-//             'images/netanel-11.png'
-//           }
-//           rounded={"full"}
-//         />
-//       </Flex>
-//     </Stack>
-//   );
-// }
-
-
-// import Head from 'next/head';
 import {
   Box,
   Heading,
@@ -82,7 +9,8 @@ import {
   useColorModeValue,
   createIcon,
   Link,
-} from '@chakra-ui/react';
+  Grid,
+} from "@chakra-ui/react";
 
 export default function Home() {
   return (
@@ -93,78 +21,86 @@ export default function Home() {
           rel="stylesheet"
         />
       </Head> */}
+      <Grid >
+        <Container maxW={"3xl"}>
+          <Stack
+            as={Box}
+            textAlign={"center"}
+            spacing={{ base: 8, md: 14 }}
+            py={{ base: 20, md: 36 }}
+          >
+            <Heading
+              fontWeight={600}
+              fontSize={{ base: "2xl", sm: "4xl", md: "6xl" }}
+              lineHeight={"110%"}
+            >
+              <Text>
+                            היי אני לידור 
 
-      <Container maxW={'3xl'}>
-        <Stack
-          as={Box}
-          textAlign={'center'}
-          spacing={{ base: 8, md: 14 }}
-          py={{ base: 20, md: 36 }}>
-          <Heading
-            fontWeight={600}
-            fontSize={{ base: '2xl', sm: '4xl', md: '6xl' }}
-            lineHeight={'110%'}>
-            Hi I'm Netanel Yaso,
-            <br />
-            <Text as={'span'} color={'green.400'}>
-              A Full Stack Web Developer
-            </Text>
-          </Heading>
-          <Text color={'gray.500'}>
-            {/* Fresh and clean full-stack developer. Highly motivated and extremely ethical.
+              </Text>
+              <Text as={"span"} color={"green.400"}>
+                יוצר ה AI שלך 
+              </Text>
+            </Heading>
+            <Text color={"gray.500"}>
+              {/* Fresh and clean full-stack developer. Highly motivated and extremely ethical.
             I am seeking a full-time position where I can contribute to the organization's goal. <br />
             I'm eager to learn, develop, and accomplish great things. */}
-          </Text>
-          <Stack
-            direction={'column'}
-            spacing={3}
-            align={'center'}
-            alignSelf={'center'}
-            position={'relative'}>
-            <Link href='file:///C:/Users/netan/Downloads/Netanel%20Yaso%20Resume%20(13).pdf'>
-              <Button
-                colorScheme={'green'}
-                bg={'green.400'}
-                rounded={'full'}
-                px={6}
-                _hover={{
-                  bg: 'green.500',
-                }}>
-                Resume
-              </Button>
-            </Link>
-            {/* <Button variant={'link'} colorScheme={'blue'} size={'sm'}>
+            </Text>
+            <Stack
+              direction={"column"}
+              spacing={3}
+              align={"center"}
+              alignSelf={"center"}
+              position={"relative"}
+            >
+              {/* <Link href="file:///C:/Users/netan/Downloads/Netanel%20Yaso%20Resume%20(13).pdf">
+                <Button
+                  colorScheme={"green"}
+                  bg={"green.400"}
+                  rounded={"full"}
+                  px={6}
+                  _hover={{
+                    bg: "green.500",
+                  }}
+                >
+                  Resume
+                </Button>
+              </Link>
+              {/* <Button variant={'link'} colorScheme={'blue'} size={'sm'}>
               Learn more
             </Button> */}
-            <Box>
-              <Icon
-                as={Arrow}
-                color={useColorModeValue('gray.800', 'gray.300')}
-                w={71}
-                position={'absolute'}
-                right={-71}
-                top={'10px'}
-              />
-              <Text
-                fontSize={'lg'}
-                fontFamily={'Caveat'}
-                position={'absolute'}
-                right={'-125px'}
-                top={'-15px'}
-                transform={'rotate(10deg)'}>
-                Press here
-              </Text>
-            </Box>
+              {/* <Box>
+                <Icon
+                  as={Arrow}
+                  color={useColorModeValue("gray.800", "gray.300")}
+                  w={71}
+                  position={"absolute"}
+                  right={-71}
+                  top={"10px"}
+                />
+                <Text
+                  fontSize={"lg"}
+                  fontFamily={"Caveat"}
+                  position={"absolute"}
+                  right={"-125px"}
+                  top={"-15px"}
+                  transform={"rotate(10deg)"}
+                >
+                  Press here
+                </Text>
+              </Box> */} 
+            </Stack>
           </Stack>
-        </Stack>
-      </Container>
+        </Container>
+      </Grid>
     </>
   );
 }
 
 const Arrow = createIcon({
-  displayName: 'Arrow',
-  viewBox: '0 0 72 24',
+  displayName: "Arrow",
+  viewBox: "0 0 72 24",
   path: (
     <path
       fillRule="evenodd"

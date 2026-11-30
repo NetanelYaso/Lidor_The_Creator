@@ -1,57 +1,78 @@
 import "./Projects.css";
-import {
-  MDBRipple,
-  MDBRow,
-  MDBCol
-} from 'mdb-react-ui-kit';
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { projectsData } from "../../../services/projectsData";
-import { Button, Card, CardBody, CardFooter, Heading, Image, Link, Stack, Text } from '@chakra-ui/react'
-import Aos from "aos"
-import "aos/dist/aos.css"
+import {
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  Heading,
+  Image,
+  Stack,
+  Text,
+  Grid,
+  Box,
+} from "@chakra-ui/react";
+import Aos from "aos";
+import "aos/dist/aos.css";
 
 export default function Projects() {
   useEffect(() => {
-    Aos.init({ duration: 2000 })
-  }, [])
+    Aos.init({ duration: 800, once: true });
+  }, []);
   return (
     <>
-      <MDBRow id="project" className="container mt-3 mb-3 g-3">
-        {projectsData.map((project, key) => (
-          <MDBCol key={key} md={6} lg={4}>
-            <Card data-aos="fade-up">
+      <Box id="project" maxW="1200px" mx="auto" px={4} py={6}>
+        <Grid
+          templateColumns={{
+            base: "1fr",
+            md: "repeat(2, minmax(0, 1fr))",
+            lg: "repeat(3, minmax(0, 1fr))",
+          }}
+          gap={6}
+        >
+          {projectsData.map((project) => (
+            <Card
+              key={project.name}
+              maxW="sm"
+              w="100%"
+              mx="auto"
+              overflow="hidden"
+              data-aos="fade-up"
+            >
               <CardBody>
-                <MDBRipple rippleColor='light' rippleTag='div' className='bg-image hover-overlay'>
-                  <Image src={project.image} borderRadius='lg' fluid alt='...' />
-                  <a>
-                    <div className='mask' style={{ backgroundColor: 'rgba(251, 251, 251, 0.15)' }}></div>
-                  </a>
-                </MDBRipple>
-                <Stack>
-                  <Heading>{project.name}</Heading>
-                  <Text>
-                    {project.description}
-                  </Text>
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  borderRadius="lg"
+                  w="100%"
+                  h="220px"
+                  objectFit="cover"
+                />
+                <Stack spacing={3} mt={4}>
+                  <Heading size="md">{project.name}</Heading>
+
+                  <Text>{project.description}</Text>
                 </Stack>
               </CardBody>
-              <CardFooter className="d-grid gap-2" >
-                <Link href={project.sendTo}>
-                  <Button
-                    rounded={'full'}
-                    bg={'green.400'}
-                    color="white"
-                    _hover={{ bg: 'green.300' }}>
-                    See Me In Github
-                  </Button>
-                </Link>
+
+              <CardFooter>
+                <Button
+                  as="a"
+                  href={project.sendTo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="solid"
+                  colorScheme="green"
+                  w="100%"
+                >
+                  Watch Me
+                </Button>
               </CardFooter>
             </Card>
-          </MDBCol>
-        ))}
-      </MDBRow>
+          ))}
+        </Grid>
+      </Box>
     </>
   );
 }
-
-
-
